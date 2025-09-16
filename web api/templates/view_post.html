@@ -1,0 +1,29 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+        {% include 'navbar.html' %}
+<body class="container py-4">
+<h2>{{ post[0] }}</h2>
+<p>{{ post[1] }}</p>
+<small>By {{ post[3] }} on {{ post[2] }}</small>
+
+<hr>
+<h3>Replies</h3>
+{% for reply in replies %}
+    <p>{{ reply[0] }}</p>
+    <small>By {{ reply[2] }} on {{ reply[1] }}</small>
+    <hr>
+{% endfor %}
+
+<h3>Write a Reply</h3>
+<form method="POST">
+    <input class="form-control" type="text" name="reply_text" placeholder="Write a reply..." required>
+    <button type="submit">Reply</button>
+</form>
+
+</body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+    
